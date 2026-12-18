@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>FaroArmReader</RootNamespace>
+    <AssemblyName>FaroArmReader</AssemblyName>
+    <ApplicationTitle>FaroArm Reader</ApplicationTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="FaroArmReader\**" />
+    <Compile Remove="FaroArmReader.Tests\**" />
+    <Compile Remove="_reflect\**" />
+    <Page Remove="FaroArmReader\**" />
+    <None Remove="FaroArmReader\**" />
+    <None Remove="FaroArmReader.Tests\**" />
+    <None Remove="_reflect\**" />
+    <EmbeddedResource Remove="FaroArmReader\**" />
+    <EmbeddedResource Remove="_reflect\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>FaroArmReader.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="FaroArm.Interfaces">
+      <HintPath>C:\Program Files\Common Files\FARO Shared\FaroArm.Interfaces.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="FaroArm.Net">
+      <HintPath>C:\Program Files\Common Files\FARO Shared\FaroArm.Net.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="docs\probe-images\cards\*.png">
+      <Link>probe-images\cards\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="docs\probe-images\cards\custom-m4.jpg">
+      <Link>probe-images\cards\custom-m4.jpg</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Program Files\Common Files\FARO Shared\*.dll">
+      <Link>%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </None>
+  </ItemGroup>
+</Project>

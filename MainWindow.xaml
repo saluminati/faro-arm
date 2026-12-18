@@ -1,0 +1,304 @@
+<Window x:Class="FaroArmReader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FaroArmReader"
+        Title="Ghulam Qadir"
+        Height="960" Width="1440"
+        MinHeight="800" MinWidth="1180"
+        Background="#E8EEF2"
+        Foreground="#1C2830"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <Style x:Key="TabBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="Cmd" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1C2830"/>
+            <Setter Property="BorderBrush" Value="#C5D0D6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#128C8C">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,4,8,0">
+                    <Button Content="Home" Style="{StaticResource TabBtn}" Tag="Home" Click="Ribbon_Click" FontWeight="SemiBold"/>
+                    <Button Content="Measure" Style="{StaticResource TabBtn}" Tag="Measure" Click="Ribbon_Click" FontWeight="SemiBold"/>
+                    <Button Content="Extract" Style="{StaticResource TabBtn}" Tag="Extract" Click="Ribbon_Click" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SerialText" Text="Connecting…" Foreground="White" VerticalAlignment="Center" Margin="18,0,8,0"/>
+                    <TextBlock x:Name="DeviceText" Text="" Foreground="#D7F4F4" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock x:Name="RateText" Text="— Hz" Foreground="#D7F4F4" VerticalAlignment="Center" Margin="8,0"/>
+                    <Button x:Name="UnitButton" Content="mm" Style="{StaticResource TabBtn}" Click="UnitButton_Click"/>
+                    <TextBlock x:Name="RibbonLabel" Text="Home" Foreground="White" VerticalAlignment="Center" Margin="12,0" FontWeight="SemiBold"/>
+                </StackPanel>
+                <Border Background="White" Margin="0,4,0,0" Padding="10,8">
+                    <Grid>
+                    <WrapPanel x:Name="HomeRibbon">
+                        <TextBlock Text="Setup" VerticalAlignment="Center" Foreground="#5C6B73" Margin="0,0,8,6"/>
+                        <Button Content="Device Center" Style="{StaticResource Cmd}"/>
+                        <Button Content="Move Device" Style="{StaticResource Cmd}"/>
+                        <TextBlock Text="Alignments" VerticalAlignment="Center" Foreground="#5C6B73" Margin="8,0,8,6"/>
+                        <Button Content="Align my Part" Style="{StaticResource Cmd}"/>
+                        <Button Content="Manage Alignments" Style="{StaticResource Cmd}"/>
+                        <TextBlock Text="Measure" VerticalAlignment="Center" Foreground="#5C6B73" Margin="8,0,8,6"/>
+                        <Button Content="Plane" Tag="Plane" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Circle" Tag="Circle" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Point Cloud" Tag="Point Cloud" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Inspect Surface" Tag="Inspect Surface" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Length From Features" Tag="Length From Features" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                    </WrapPanel>
+                    <WrapPanel x:Name="MeasureRibbon" Visibility="Collapsed">
+                        <Button Content="Plane" Tag="Plane" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Inspect Surface Point" Tag="Inspect Surface Point" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Surface Edge" Tag="Surface Edge" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="2D Line" Tag="2D Line" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Inspect Surface" Tag="Inspect Surface" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Point" Tag="Point" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Point Cloud" Tag="Point Cloud" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Cylinder" Tag="Cylinder" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Cone" Tag="Cone" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Ellipse" Tag="Ellipse" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Circle" Tag="Circle" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Torus" Tag="Torus" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Round Slot" Tag="Round Slot" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Sphere" Tag="Sphere" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Tube" Tag="Tube" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Rectangular Slot" Tag="Rectangular Slot" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <Button Content="Cross Section Scan" Tag="Cross Section Scan" Style="{StaticResource Cmd}" Click="Feature_Click"/>
+                        <TextBlock Text="Projection" VerticalAlignment="Center" Margin="8,0,6,6"/>
+                        <ComboBox x:Name="ProjectionPlaneBox" Width="150" SelectedIndex="0" VerticalAlignment="Center" Margin="0,0,8,6">
+                            <ComboBoxItem Content="Plane 1 - Actual"/>
+                            <ComboBoxItem Content="XY plane"/>
+                            <ComboBoxItem Content="YZ plane"/>
+                            <ComboBoxItem Content="ZX plane"/>
+                        </ComboBox>
+                        <CheckBox x:Name="ProjectionCheck" Content="Use projection" IsChecked="True" VerticalAlignment="Center" Margin="0,0,10,6"/>
+                        <Button x:Name="ProbeManageButton" Content="Probe Management" Style="{StaticResource Cmd}" Click="ProbeManage_Click"/>
+                        <TextBlock x:Name="ActiveProbeText" Text="Driver diameter" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                        <TextBlock Text="Probe Ø" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                        <TextBox x:Name="ProbeDiameterBox" Width="72" IsReadOnly="True" VerticalAlignment="Center" Margin="0,0,8,6" ToolTip="Diameter of the selected probe, mm"/>
+                        <Popup x:Name="ProbePicker" PlacementTarget="{Binding ElementName=ProbeManageButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                            <Border Background="White" BorderBrush="#128C8C" BorderThickness="1" Padding="10" MaxWidth="720">
+                                <StackPanel>
+                                    <TextBlock Text="Probe Management" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                    <WrapPanel x:Name="ProbeCardPanel"/>
+                                    <TextBlock Text="Sphere is recommended for a thin 1 mm stylus." Foreground="#555" Margin="0,8,0,6" TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox x:Name="CustomTipName" Width="140" Text="Custom M4" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CustomTipDiameter" Width="64" Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="Tip diameter, mm"/>
+                                        <Button Content="Add custom tip" Padding="8,4" Click="AddCustomTip_Click"/>
+                                        <Button Content="Use driver diameter" Margin="8,0,0,0" Padding="8,4" Click="ClearProbe_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                        <TextBlock Text="Compensation" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                        <ComboBox x:Name="CompMethodBox" Width="140" SelectedIndex="0" VerticalAlignment="Center" Margin="0,0,8,6">
+                            <ComboBoxItem Content="Inside"/>
+                            <ComboBoxItem Content="Outside"/>
+                            <ComboBoxItem Content="None"/>
+                            <ComboBoxItem Content="Auto"/>
+                            <ComboBoxItem Content="Sampled End Click"/>
+                        </ComboBox>
+                        <TextBlock Text="Material" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                        <ComboBox Width="90" SelectedIndex="0" VerticalAlignment="Center" Margin="0,0,8,6">
+                            <ComboBoxItem Content="None"/>
+                            <ComboBoxItem Content="Sheet"/>
+                        </ComboBox>
+                        <CheckBox Content="Show feature properties" VerticalAlignment="Center" Margin="0,0,8,6" IsChecked="True"/>
+                        <CheckBox Content="Use arm as mouse" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                    <WrapPanel x:Name="ExtractRibbon" Visibility="Collapsed">
+                        <Button Content="Rectangle" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Lasso" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Polygon" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Brush" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Clear" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Front Facing" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <Button Content="Plane" Tag="Plane" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Line" Tag="2D Line" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Circle" Tag="Circle" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Sphere" Tag="Sphere" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Cylinder" Tag="Cylinder" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Torus" Tag="Torus" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Cone" Tag="Cone" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Round Slot" Tag="Round Slot" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Rectangular Slot" Tag="Rectangular Slot" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Vector Point" Tag="Vector Point" Style="{StaticResource Cmd}" Foreground="#C0392B" Click="Feature_Click"/>
+                        <Button Content="Extract All" Style="{StaticResource Cmd}" Foreground="#C0392B"/>
+                        <TextBlock Text="Sampling: Thin Material" VerticalAlignment="Center" Margin="12,0,0,6" Foreground="#5C6B73"/>
+                    </WrapPanel>
+                    </Grid>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <TabControl DockPanel.Dock="Bottom" Height="250" Background="White">
+            <TabItem Header="Feature Information">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Border x:Name="SteadyPill" CornerRadius="4" Padding="8,4" Margin="0,0,8,0" Background="#243140">
+                                <TextBlock x:Name="SteadyText" Text="Waiting" FontSize="12" Foreground="White"/>
+                            </Border>
+                            <Border x:Name="EncPill" CornerRadius="4" Padding="8,4" Margin="0,0,8,0" Background="#243140">
+                                <TextBlock x:Name="EncText" Text="Encoders" FontSize="12" Foreground="White"/>
+                            </Border>
+                            <Border x:Name="BtnPill" CornerRadius="4" Padding="8,4" Background="#243140">
+                                <TextBlock x:Name="BtnText" Text="Button released" FontSize="12" Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="ModeText" Text="Absolute — arm base is 0, 0, 0" Foreground="#5C6B73"/>
+                        <UniformGrid Columns="3" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="X" Foreground="#128C8C"/>
+                                <TextBlock x:Name="XValue" Text="—" FontFamily="Consolas" FontSize="28"/>
+                                <TextBlock x:Name="XUnit" Text="mm" Foreground="#5C6B73"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Y" Foreground="#128C8C"/>
+                                <TextBlock x:Name="YValue" Text="—" FontFamily="Consolas" FontSize="28"/>
+                                <TextBlock x:Name="YUnit" Text="mm" Foreground="#5C6B73"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Z" Foreground="#128C8C"/>
+                                <TextBlock x:Name="ZValue" Text="—" FontFamily="Consolas" FontSize="28"/>
+                                <TextBlock x:Name="ZUnit" Text="mm" Foreground="#5C6B73"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Zero here" Style="{StaticResource Btn}" Click="Zero_Click"/>
+                            <Button Content="Arm base" Style="{StaticResource Btn}" Click="Absolute_Click"/>
+                            <Button x:Name="PlaneXButton" Content="X plane (0)" Style="{StaticResource Btn}" Click="PlaneX_Click"/>
+                            <Button x:Name="PlaneYButton" Content="Y plane (0)" Style="{StaticResource Btn}" Click="PlaneY_Click"/>
+                            <Button x:Name="PlaneZButton" Content="Z plane (0)" Style="{StaticResource Btn}" Click="PlaneZ_Click"/>
+                            <Button x:Name="BuildDatumButton" Content="Create XYZ datums" Style="{StaticResource Btn}" Click="BuildDatum_Click" IsEnabled="False"/>
+                        </StackPanel>
+                        <TextBlock x:Name="DatumStatusText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#5C6B73"
+                                   Text="Select a plane, then Capture / Space / green button (≥3 each)."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Save align" Style="{StaticResource Btn}" Click="SaveAlign_Click"/>
+                            <Button Content="Load align" Style="{StaticResource Btn}" Click="LoadAlign_Click"/>
+                            <Button Content="Clear datums" Style="{StaticResource Btn}" Click="ClearDatum_Click"/>
+                            <Button x:Name="DistanceButton" Content="Distance (0/2)" Style="{StaticResource Btn}" Click="Distance_Click"/>
+                            <Button x:Name="AngleButton" Content="Angle (0/3)" Style="{StaticResource Btn}" Click="Angle_Click"/>
+                            <Button Content="Clear" Style="{StaticResource Btn}" Click="ClearDistAngle_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="DistAngleResultText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#5C6B73"
+                                   Text="Distance: 2 points. Angle: 3 points with the vertex in the middle."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="HoleButton" Content="Hole ID (0)" Style="{StaticResource Btn}" Click="Hole_Click"/>
+                            <Button x:Name="CircleButton" Content="Circle OD (0)" Style="{StaticResource Btn}" Click="Circle_Click"/>
+                            <Button x:Name="SphereButton" Content="Sphere (0)" Style="{StaticResource Btn}" Click="Sphere_Click"/>
+                            <Button x:Name="CylinderButton" Content="Cylinder (0)" Style="{StaticResource Btn}" Click="Cylinder_Click"/>
+                            <Button x:Name="FitGeomButton" Content="Fit selected" Style="{StaticResource Btn}" Click="FitGeom_Click" IsEnabled="False"/>
+                            <Button Content="Clear geometry" Style="{StaticResource Btn}" Click="ClearGeom_Click"/>
+                        </StackPanel>
+                        <CheckBox x:Name="HoleCompensateCheck" Content="Compensate probe tip Ø" IsChecked="True" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="HoleResultText" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#5C6B73"
+                                   Text="Hole ID adds tip Ø; Circle OD subtracts tip Ø."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock x:Name="FromBaseText" FontFamily="Consolas" Margin="0,0,16,0"/>
+                            <TextBlock x:Name="FromLastText" FontFamily="Consolas"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock Text="A " Foreground="#5C6B73"/>
+                            <TextBlock x:Name="AValue" FontFamily="Consolas" Text="—" Margin="0,0,12,0"/>
+                            <TextBlock Text="B " Foreground="#5C6B73"/>
+                            <TextBlock x:Name="BValue" FontFamily="Consolas" Text="—" Margin="0,0,12,0"/>
+                            <TextBlock Text="C " Foreground="#5C6B73"/>
+                            <TextBlock x:Name="CValue" FontFamily="Consolas" Text="—"/>
+                        </StackPanel>
+                        <StackPanel x:Name="JointPanel" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Measurement Data">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Capture" Style="{StaticResource Btn}" Click="Capture_Click"/>
+                        <Button Content="Export CSV" Style="{StaticResource Btn}" Click="Export_Click"/>
+                        <Button Content="Clear" Style="{StaticResource Btn}" Click="Clear_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="PointsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="White" BorderThickness="0"
+                              Foreground="#1C2830" FontFamily="Consolas" FontSize="13"
+                              CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding N}" Width="36"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="80"/>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="80"/>
+                            <DataGridTextColumn Header="X" Binding="{Binding X}" Width="*"/>
+                            <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="*"/>
+                            <DataGridTextColumn Header="Z" Binding="{Binding Z}" Width="*"/>
+                            <DataGridTextColumn Header="Step" Binding="{Binding Step}" Width="*"/>
+                            <DataGridTextColumn Header="From 0" Binding="{Binding FromBase}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Messages">
+                <StackPanel Margin="12">
+                    <TextBlock x:Name="Banner" TextWrapping="Wrap" Foreground="#A15C00" Visibility="Collapsed"/>
+                    <TextBlock x:Name="GuidanceText" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#1C2830"
+                               Text="Green / G stores the ball center. Red / H ends the feature. Backspace drops the last point."/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="72"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="#D5DEE3" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Features" FontWeight="SemiBold" Margin="12,10,12,6"/>
+                    <ListBox x:Name="FeatureTree" BorderThickness="0" Background="White"/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Column="1" Background="#D7E7F2">
+                <local:TopView x:Name="Map"/>
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16" Background="White" BorderBrush="#1E8F4E" BorderThickness="6,0,0,0" Padding="12,8" MinWidth="280">
+                    <StackPanel>
+                        <TextBlock x:Name="ReadoutTitle" Text="No feature open" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ReadoutCount" Text="Green / G stores a point" Margin="0,4,0,6" Foreground="#5C6B73"/>
+                        <TextBlock x:Name="ReadoutGuide" Text="Green / G stores the ball center. Red / H ends the feature. Backspace drops the last point." TextWrapping="Wrap" Foreground="#5C6B73" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="ReadoutValue" Text="—" FontSize="28" Foreground="#1E6FD9" FontFamily="Consolas"/>
+                            <TextBlock x:Name="ReadoutTri" Text="" FontSize="22" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Border Grid.Column="2" BorderBrush="#D5DEE3" BorderThickness="1,0,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#E23B2F" Offset="0"/>
+                        <GradientStop Color="#F0B429" Offset="0.45"/>
+                        <GradientStop Color="#2E9E4F" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="0.07" HorizontalAlignment="Center" FontSize="10"/>
+                    <TextBlock Text="0" HorizontalAlignment="Center" Margin="0,28" FontSize="10"/>
+                    <TextBlock Text="-0.07" HorizontalAlignment="Center" FontSize="10"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
